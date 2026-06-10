@@ -22,7 +22,7 @@ public class EmployeeController {
 //	Step 1: Created Empty Object and sent that Object to empployeeform as model attribute with emp reference
 //	In empployeeform,jsp data is filled(set) with values and Given to Controller 
 	@RequestMapping("/employeeform")
-	public String showForm(Model m) {
+	String showForm(Model m) {
 		m.addAttribute("emp", new Employee());
 		return "employeeform";
 	}
@@ -36,17 +36,17 @@ public class EmployeeController {
 
 	}
 
-	// Step3:  Retrieval
+	// Step3: Retrieval
 	@RequestMapping("/view")
 	public String view(Model m) {
-		m.addAttribute("list", dao.getAllEmployees());
+		m.addAttribute("empList", dao.getAllEmployees());
 		return "viewemployees";
 	}
 
 	
+//	Step 4: 
 	@RequestMapping("/edit/{id}")
 	public String edit(@PathVariable("id") int id, Model m) {
-
 		m.addAttribute("employee", dao.getEmployeeById(id));
 		return "editemployee";
 	}

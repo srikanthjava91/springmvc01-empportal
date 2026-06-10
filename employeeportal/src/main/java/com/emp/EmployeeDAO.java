@@ -17,7 +17,8 @@ public class EmployeeDAO {
 	}
 
 	public List<Employee> getAllEmployees() {
-		return jdbcTemplate.query("select * from employee68", new RowMapperImpl());
+		String sql = "select * from employee68";
+		return jdbcTemplate.query(sql, new RowMapperImpl());
 	}
 
 	public int deleteEmployee(int id) {
@@ -25,12 +26,15 @@ public class EmployeeDAO {
 	}
 
 	public Employee getEmployeeById(int id) {
-		return jdbcTemplate.queryForObject("select * from employee68 where eid=?", new Object[] { id },
+		String sql = "select * from employee68 where eid=?";
+		return jdbcTemplate.queryForObject(sql, new Object[] { id },
 				new RowMapperImpl());
 	}
 
 	public int updateEmployee(Employee e) {
-		return jdbcTemplate.update("update employee68 set name=?,age=?,salary=?,phone=?,city=? where eid=?",
+		String sql = "update employee68 set name=?,age=?,salary=?,phone=?,city=? "
+				+ "where eid=?";
+		return jdbcTemplate.update(sql,
 				e.getName(), e.getAge(), e.getSalary(), e.getPhone(), e.getCity(), e.getEid());
 	}
 }

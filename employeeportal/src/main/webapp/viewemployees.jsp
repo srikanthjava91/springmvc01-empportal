@@ -25,18 +25,18 @@
 			<th>Delete</th>
 		</tr>
 
-		<c:forEach var="e" items="${list}">
+		<c:forEach var="es" items="${empList}">
 
 			<tr>
-				<td>${e.eid}</td>
-				<td>${e.name}</td>
-				<td>${e.age}</td>
-				<td>${e.salary}</td>
-				<td>${e.phone}</td>
-				<td>${e.city}</td>
+				<td>${es.eid}</td>
+				<td>${es.name}</td>
+				<td>${es.age}</td>
+				<td>${es.salary}</td>
+				<td>${es.phone}</td>
+				<td>${es.city}</td>
 
-				<td><a href="edit/${e.eid}">Edit</a></td>
-				<td><a href="delete/${e.eid}">Delete</a></td>
+				<td><a href="edit/${es.eid}">Edit</a></td>
+				<td><a href="delete/${es.eid}">Delete</a></td>
 
 			</tr>
 
